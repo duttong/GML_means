@@ -11,6 +11,7 @@ depletion with the NOAA/GML annual means produced by this repository.
 | `poster/The_Hole_Story_poster_24x36.png` | The same poster as a 4608 × 6912 px image. |
 | `poster/poster.html` | Poster source (2304 × 3456 px at 96 px/in). |
 | `poster/make_pdf.js` | Re-renders the poster PDF and PNG from `poster.html`. |
+| `poster/logos/` | NOAA and CIRES logos (SVG) used in the poster's bottom row. |
 
 ## Data
 
@@ -22,6 +23,13 @@ CFC-113, CCl4, CH3CCl3, halon-1211, HCFC-22, HCFC-141b and HFC-134a.
 Facts not taken from these data files are cited on the page and poster:
 gas lifetimes (SPARC 2013; WMO/UNEP 2022) and ozone recovery dates
 (WMO/UNEP Scientific Assessment of Ozone Depletion, 2022).
+
+## Logos
+
+- `noaa_logo.svg`: the NOAA emblem, from Wikimedia Commons (`File:NOAA_logo.svg`, public domain as a work of the U.S. federal government). Use follows NOAA's emblem and logo policy: https://www.noaa.gov/office-of-communication/about-noaa-emblem-and-logo
+- `cires_logo.svg`: the CIRES logo as served on https://cires.colorado.edu. Guidance and other versions: https://ciresconnect.colorado.edu/visual-assets/cires-logos
+
+The poster places both on a white panel so the CIRES lettering and dark triangle stay legible against the navy footer.
 
 ## Updating the web page
 
