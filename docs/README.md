@@ -29,7 +29,7 @@ gas lifetimes (SPARC 2013; WMO/UNEP 2022) and ozone recovery dates
 - `noaa_logo.svg`: the NOAA emblem, from Wikimedia Commons (`File:NOAA_logo.svg`, public domain as a work of the U.S. federal government). Use follows NOAA's emblem and logo policy: https://www.noaa.gov/office-of-communication/about-noaa-emblem-and-logo
 - `cires_logo.svg`: the CIRES logo as served on https://cires.colorado.edu. Guidance and other versions: https://ciresconnect.colorado.edu/visual-assets/cires-logos
 
-The poster places both on a white panel so the CIRES lettering and dark triangle stay legible against the navy footer.
+The poster and web page show them as two separate marks: the NOAA emblem on its own, and the CIRES logo on a white tile so its black lettering and dark triangle stay legible on dark backgrounds.
 
 ## Updating the web page
 
