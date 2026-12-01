@@ -144,13 +144,17 @@ h3 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; }
 
 /* ---------- evidence ---------- */
 .explorer { display: grid; gap: 22px; }
-.picker { display: grid; gap: 14px; }
-.chip-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chip-group .glabel { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); width: 100%; }
-.chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--surface); font-weight: 600; cursor: pointer; }
+.picker { display: grid; gap: 12px; }
+.chip-group { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-content: start; min-width: 0; }
+.chip-group .glabel { width: 100%; display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+.chip-group .glabel::before { content: ""; width: 8px; height: 8px; border-radius: 4px; flex: none; background: var(--ink-2); }
+.chip-group[data-group="banned"] .glabel::before { background: var(--cfc); }
+.chip-group[data-group="safe"] .glabel::before { background: var(--ozone); }
+.chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--surface); font-size: 15px; font-weight: 600; cursor: pointer; }
 .chip:hover { border-color: var(--ink-2); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-@media (min-width: 720px) { .picker { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 32px; } }
+@media (min-width: 600px) { .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chip-group[data-group="banned"] { grid-column: 1 / -1; } }
+@media (min-width: 1080px) { .picker { grid-template-columns: minmax(0, 1fr) 260px 236px; } .chip-group[data-group="banned"] { grid-column: auto; } }
 .gas-head { display: grid; gap: 14px; }
 .gas-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .gas-title .name { font-family: var(--font-display); font-weight: 700; font-size: 28px; letter-spacing: -0.02em; }
@@ -726,7 +730,7 @@ function barChart(host, cfg) {
 /* ---------- explorer ---------- */
 const picker = document.getElementById('picker');
 GROUPS.forEach(g => {
-  const grp = H('div', { class: 'chip-group', role: 'group', 'aria-label': g.label }, picker);
+  const grp = H('div', { class: 'chip-group', role: 'group', 'aria-label': g.label, 'data-group': g.key }, picker);
   H('div', { class: 'glabel' }, grp, g.label);
   GASES.filter(x => x.group === g.key).forEach(gas => {
     const b = H('button', { class: 'chip', type: 'button', 'aria-pressed': 'false', 'data-slug': gas.slug }, grp, gas.name);
