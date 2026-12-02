@@ -157,7 +157,7 @@ footer a{color:#fff}
 
 <section class="gap" aria-labelledby="gap-h">
 <div>
-<h2 id="gap-h">Who is still releasing it?</h2>
+<h2 id="gap-h">Is it still being released?</h2>
 <p>Most of these gases are released in the Northern Hemisphere, and air takes about a year to mix across the equator. While a gas is still being emitted, Barrow’s band stays higher than the South Pole’s. When emissions stop, the gap closes.</p>
 <p>Drag the year to watch the CFC gaps shrink while HCFC and HFC gaps grow.</p>
 <div class="yrctl"><output id="yrout" for="yr">2025</output><input type="range" id="yr" min="1995" max="2025" step="1" value="2025" aria-label="Year"></div>
@@ -204,9 +204,9 @@ const GROUPS = [
     ] },
   { title: 'Being phased out (HCFCs) or phased down (HFCs)', blurb: 'HCFCs have stopped rising. HFCs spare the ozone layer but trap heat, so the 2016 Kigali Amendment phases them down.', xr: [1990, 2025], mode: 'since',
     charts: [
-      { title: 'HCFC-22', use: 'CHClF<sub>2</sub> · air conditioners, refrigeration', gases: ['HCFC22'], ev: [2007, 'Phase-out sped up, 2007'] },
+      { title: 'HCFC-22', use: 'CHClF<sub>2</sub> · air conditioners, refrigeration', gases: ['HCFC22'], ev: [2007, 'HCFC phase-out accelerated, 2007', 'left'] },
       { title: 'HFC-134a &amp; 152a', use: 'Car A/C, fridges · aerosols, foams', gases: ['HFC134a', 'HFC152a'], ev: [2016, 'Kigali Amendment, 2016'], labels: [[2008, -1, 'end'], [2024, 0, 'end']] },
-      { title: 'HCFC-141b', use: 'CH<sub>3</sub>CCl<sub>2</sub>F · insulating foams', gases: ['HCFC141b'], ev: [2007, 'Phase-out sped up, 2007'] },
+      { title: 'HCFC-141b', use: 'CH<sub>3</sub>CCl<sub>2</sub>F · insulating foams', gases: ['HCFC141b'], ev: [2007, 'HCFC phase-out accelerated, 2007', 'left'] },
       { title: 'HFC-143a', use: 'CH<sub>3</sub>CF<sub>3</sub> · supermarket refrigeration', gases: ['HFC143a'], ev: [2016, 'Kigali Amendment, 2016'] },
     ] },
 ];
@@ -269,6 +269,14 @@ function draw(host, G, c) {
   const raw = vmax * 1.04 / 4, mag = 10 ** Math.floor(Math.log10(raw)), r = raw / mag;
   const step = (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * mag, ymax = step * Math.ceil(vmax * 1.04 / step);
   const m = { l: 40, r: 8, t: ev ? 26 : 10, b: 26 };
+  /* event label: one line if it fits beside the marker, otherwise two lines split near the middle */
+  let evLines = null;
+  if (ev) {
+    const exPre = m.l + (ev[0] - x0) / (x1 - x0) * (W - m.l - m.r), room = Math.max(W - m.r - exPre, exPre - m.l) - 10;
+    if (ev[1].length * 7.4 <= room) evLines = [ev[1]];
+    else { const w = ev[1].split(' '); let best = 1, diff = 1e9; for (let k = 1; k < w.length; k++) { const d = Math.abs(w.slice(0, k).join(' ').length - w.slice(k).join(' ').length); if (d < diff) { diff = d; best = k; } } evLines = [w.slice(0, best).join(' '), w.slice(best).join(' ')]; }
+    m.t += (evLines.length - 1) * 16;
+  }
   const X = y => m.l + (y - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => Hh - m.b - v / ymax * (Hh - m.t - m.b);
   plot.replaceChildren();
   const svg = S('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': `${c.gases.map(plain).join(' and ')} yearly means for four latitude bands, ${x0} to ${LAST}.` }, plot);
@@ -276,7 +284,14 @@ function draw(host, G, c) {
   T(svg, m.l - 7, m.t - 12 < 4 ? 4 : m.t - 12, 'ppt', '', 'end');
   const xs = narrow ? 20 : 10;
   for (let y = Math.ceil(x0 / xs) * xs; y <= x1; y += xs) T(svg, X(y), Hh - 6, String(y), '', 'middle');
-  if (ev) { const ex = X(ev[0]); S('line', { x1: ex, x2: ex, y1: m.t - 8, y2: Hh - m.b, stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-dasharray': '4 5' }, svg); const right = ex > m.l + (W - m.l - m.r) * .62; T(svg, ex + (right ? -6 : 6), 14, narrow ? ev[1].replace(/,? ?\d{4}$/, '') + ' ’' + String(ev[0]).slice(2) : ev[1], 'ev', right ? 'end' : 'start'); }
+  if (ev) {
+    const ex = X(ev[0]); S('line', { x1: ex, x2: ex, y1: m.t - 8, y2: Hh - m.b, stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-dasharray': '4 5' }, svg);
+    const t = S('text', { class: 'ev', x: ex + 6, y: 14, 'text-anchor': 'start' }, svg);
+    evLines.forEach((ln, k) => { const sp = S('tspan', { x: ex + 6, dy: k ? 16 : 0 }, t); sp.textContent = ln; });
+    const place = (x, anc) => { t.setAttribute('text-anchor', anc); t.querySelectorAll('tspan').forEach(sp => sp.setAttribute('x', x)); };
+    /* right of the marker if it fits, else left of it */
+    const bb = t.getBBox(); if (bb.x + bb.width > W - m.r || (ev[2] === 'left' && ex - 6 - bb.width >= m.l)) place(ex - 6, 'end');
+  }
   c.gases.forEach(g => {
     const ys = years(g).filter(y => y >= x0 && y <= x1);
     [3, 2, 1, 0].forEach(k => { const b = BANDS[k]; const on = sel == null || sel === k; S('path', { class: 'ln', 'data-k': k, d: ys.map((y, i) => (i ? 'L' : 'M') + X(y).toFixed(1) + ',' + Y(DATA[g][y][k]).toFixed(1)).join(''), fill: 'none', stroke: `var(--${b.key})`, 'stroke-width': sel != null && on ? 4 : 2.75, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', style: `opacity:${on ? 1 : .15}` }, svg); });

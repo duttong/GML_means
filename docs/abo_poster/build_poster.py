@@ -111,11 +111,15 @@ def chart(spec, w, h):
         s.append(f'<text x="{X(yr):.1f}" y="{mt+ph+34}" font-family="{BODY}" font-size="21" fill="{MUTED}" text-anchor="middle">{yr}</text>')
     # policy marker
     if spec.get("event"):
-        ey, el = spec["event"]
+        ey, el = spec["event"][:2]
         ex = X(ey)
         s.append(f'<line x1="{ex:.1f}" x2="{ex:.1f}" y1="{mt-6}" y2="{mt+ph}" stroke="{INK2}" stroke-width="2" stroke-dasharray="6 7"/>')
         anchor, dx = ("start", 10) if ex < ml + pw * 0.7 else ("end", -10)
-        s.append(f'<text x="{ex+dx:.1f}" y="{mt+12}" font-family="{BODY}" font-size="20" font-weight="600" fill="{INK2}" text-anchor="{anchor}">{el}</text>')
+        if spec["event"][2:] == ("left",):
+            anchor, dx = "end", -10
+        # a long label wraps onto two lines ("\n") so it stays inside the plot
+        for i, part in enumerate(el.split("\n")):
+            s.append(f'<text x="{ex+dx:.1f}" y="{mt+12+i*24}" font-family="{BODY}" font-size="20" font-weight="600" fill="{INK2}" text-anchor="{anchor}">{part}</text>')
     # lines: draw south first so the northern line sits on top
     for g, d in series:
         yrs = sorted(y for y in d if x0 <= y <= x1)
@@ -172,13 +176,13 @@ LEFT = [
 ]
 RIGHT = [
     dict(title="HCFC-22", sub="CHClF₂ · air conditioners, refrigeration", gases=[("HCFC22", None)], xr=(1990, 2025),
-         event=(2007, "Phase-out sped up, 2007"), stats=[since_stat("HCFC22")]),
+         event=(2007, "HCFC phase-out\naccelerated, 2007", "left"), stats=[since_stat("HCFC22")]),
     dict(title="HFC-134a &amp; 152a", sub="car A/C, fridges, aerosols",
          gases=[("HFC134a", (2008, -12, -14, "end", "HFC-134a")), ("HFC152a", (2024, 0, -18, "end", "HFC-152a"))], xr=(1990, 2025),
          event=(2016, "Kigali Amendment, 2016"),
          stats=[(since_stat("HFC134a")[0], "134a since 2015"), (since_stat("HFC152a")[0], "152a since 2015")]),
     dict(title="HCFC-141b", sub="CH₃CCl₂F · insulating foams", gases=[("HCFC141b", None)], xr=(1990, 2025),
-         event=(2007, "Phase-out sped up, 2007"), stats=[since_stat("HCFC141b")]),
+         event=(2007, "HCFC phase-out\naccelerated, 2007", "left"), stats=[since_stat("HCFC141b")]),
     dict(title="HFC-143a", sub="CH₃CF₃ · supermarket refrigeration", gases=[("HFC143a", None)], xr=(1990, 2025),
          event=(2016, "Kigali Amendment, 2016"), stats=[since_stat("HFC143a")]),
 ]
