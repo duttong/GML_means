@@ -51,3 +51,20 @@ embedded in `poster.html`; they do not update automatically.
 In the repository's **Settings → Pages**, choose **Deploy from a branch**, then
 select the branch and the `/docs` folder. The page will be served at
 `https://<owner>.github.io/GML_means/`.
+
+## Atmospheric Baseline Observatories poster (`abo_poster/`)
+
+A 36 × 24 in landscape poster that replaces `ABO_poster_ODS_trends_2023.pptx`.
+It pairs the four NOAA GML baseline observatories (Barrow, Mauna Loa, American Samoa,
+South Pole) with the four latitude-band annual means in `gml_annual_means/data_files`
+(HN, LN, LS, HS), for ten gases controlled by the Montreal Protocol and its Kigali Amendment.
+
+- `build_poster.py` reads the `*_jul_yearly.csv` files and writes `poster.html`.
+- `make_pdf.js` renders `ABO_ODS_trends_poster_36x24.pdf` and a 2× PNG.
+- `photos/` holds the observatory photos from the 2023 PowerPoint (credits: Ross Burgener,
+  Matthew Martinsen, Gavin Chensue, Patrick Cullis).
+
+To refresh after new annual means are computed:
+
+    python3 docs/abo_poster/build_poster.py
+    node docs/abo_poster/make_pdf.js
