@@ -243,6 +243,26 @@ def logo_svgs():
     return noaa, cires
 
 
+QRS = [  # (svg file made by make_qr.py, label, printed address, link)
+    ("abo_page", "Interactive version", "duttong.github.io/GML_means/abo_poster", "https://duttong.github.io/GML_means/abo_poster/"),
+    ("hole_story", "The Hole Story", "duttong.github.io/GML_means", "https://duttong.github.io/GML_means/"),
+]
+
+
+def qr_blocks(size=136):
+    """QR code (white quiet zone built in) with its label and address beside it."""
+    out = []
+    for key, label, addr, url in QRS:
+        svg = (HERE / "qr" / f"{key}.svg").read_text()
+        n = re.search(r'width="(\d+)"', svg).group(1)
+        svg = svg.replace(f'width="{n}" height="{n}"',
+                          f'viewBox="0 0 {n} {n}" width="{size}" height="{size}" shape-rendering="crispEdges" role="img" aria-label="QR code for {addr}" style="display:block"', 1)
+        out.append(f'''<a href="{url}" style="display:flex;align-items:center;gap:20px;text-decoration:none;color:#FFFFFF">
+<span style="display:block;border-radius:8px;overflow:hidden;flex:none">{svg}</span>
+<span style="display:flex;flex-direction:column;gap:6px"><b style="font-family:{HEAD};font-size:30px;line-height:1.05;letter-spacing:-0.01em">{label}</b><span style="font-size:19px;color:#A9BEDD">{addr}</span></span></a>''')
+    return "\n".join(out)
+
+
 def photo_card(key, name, line, credit, pos, band):
     k, c, _, blabel = band
     return f'''<figure style="margin:0;display:flex;flex-direction:column;gap:18px;min-width:0">
@@ -321,7 +341,8 @@ sub {{ font-size: 0.68em; line-height: 0 }}
 </main>
 
 <footer style="flex:none;height:168px;margin-top:36px;background:{NAVY};color:#FFFFFF;box-sizing:border-box;padding:0 {PAD}px;display:flex;align-items:center;gap:56px">
-<div style="flex:1;font-size:22px;line-height:1.45;color:#A9BEDD;min-width:0"><b style="color:#FFFFFF">Data:</b> NOAA GML Halocarbons &amp; other Atmospheric Trace Species (HATS) flask and in situ measurements from the observatories and partner sites. Annual means for four latitude bands, {first}–{last}, from github.com/duttong/GML_means. Chemical abundances in parts per trillion (ppt) of dry air. gml.noaa.gov/hats<br><b style="color:#FFFFFF">Interactive version:</b> <a href="https://duttong.github.io/GML_means/abo_poster/" style="color:#FFFFFF;text-decoration:none">duttong.github.io/GML_means/abo_poster</a> &nbsp;·&nbsp; <b style="color:#FFFFFF">See also:</b> <a href="https://duttong.github.io/GML_means/" style="color:#FFFFFF;text-decoration:none"><i>The Hole Story. How the world fixed the ozone layer.</i> duttong.github.io/GML_means</a></div>
+<div style="flex:1;font-size:22px;line-height:1.45;color:#A9BEDD;min-width:0"><b style="color:#FFFFFF">Data:</b> NOAA GML Halocarbons &amp; other Atmospheric Trace Species (HATS) flask and in situ measurements from the observatories and partner sites. Annual means for four latitude bands, {first}–{last}, from github.com/duttong/GML_means. Chemical abundances in parts per trillion (ppt) of dry air. gml.noaa.gov/hats</div>
+<div style="flex:none;display:flex;align-items:center;gap:48px">{qr_blocks()}</div>
 <div style="flex:none;display:flex;align-items:center;gap:56px">
 <a href="https://www.noaa.gov" style="display:block">{noaa}</a>
 <a href="https://cires.colorado.edu" style="display:block;background:#FFFFFF;border-radius:14px;padding:6px 16px">{cires}</a>

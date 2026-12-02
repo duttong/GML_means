@@ -61,6 +61,8 @@ South Pole) with the four latitude-band annual means in `gml_annual_means/data_f
 
 - `build_poster.py` reads the `*_jul_yearly.csv` files and writes `poster.html`.
 - `make_pdf.js` renders `ABO_ODS_trends_poster_36x24.pdf` and a 2× PNG.
+- `make_qr.py` makes the footer QR codes in `qr/` (needs `pip install segno`); rerun it only if the links change.
+- `index.html` is the interactive web version; `build_poster.py` also refreshes its data.
 - `photos/` holds the observatory photos from the 2023 PowerPoint (credits: Ross Burgener,
   Matthew Martinsen, Gavin Chensue, Patrick Cullis).
 
