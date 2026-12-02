@@ -321,7 +321,7 @@ sub {{ font-size: 0.68em; line-height: 0 }}
 </main>
 
 <footer style="flex:none;height:168px;margin-top:36px;background:{NAVY};color:#FFFFFF;box-sizing:border-box;padding:0 {PAD}px;display:flex;align-items:center;gap:56px">
-<div style="flex:1;font-size:22px;line-height:1.45;color:#A9BEDD;min-width:0"><b style="color:#FFFFFF">Data:</b> NOAA GML Halocarbons &amp; other Atmospheric Trace Species (HATS) flask and in situ measurements from the observatories and partner sites. Annual means for four latitude bands, {first}–{last}, from github.com/duttong/GML_means. Chemical abundances in parts per trillion (ppt) of dry air. gml.noaa.gov/hats</div>
+<div style="flex:1;font-size:22px;line-height:1.45;color:#A9BEDD;min-width:0"><b style="color:#FFFFFF">Data:</b> NOAA GML Halocarbons &amp; other Atmospheric Trace Species (HATS) flask and in situ measurements from the observatories and partner sites. Annual means for four latitude bands, {first}–{last}, from github.com/duttong/GML_means. Chemical abundances in parts per trillion (ppt) of dry air. gml.noaa.gov/hats<br><b style="color:#FFFFFF">See also:</b> <a href="https://duttong.github.io/GML_means/" style="color:#FFFFFF;text-decoration:none"><i>The Hole Story. How the world fixed the ozone layer.</i> duttong.github.io/GML_means</a></div>
 <div style="flex:none;display:flex;align-items:center;gap:56px">
 <a href="https://www.noaa.gov" style="display:block">{noaa}</a>
 <a href="https://cires.colorado.edu" style="display:block;background:#FFFFFF;border-radius:14px;padding:6px 16px">{cires}</a>
