@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the Atmospheric Baseline Observatories poster (36 x 24 in, landscape).
 
-Reads the annual semi-hemispheric means in gml_annual_means/data_files and
-writes poster.html next to this script. Render it to PDF/PNG with make_pdf.js.
+Reads the annual semi-hemispheric means in gml_annual_means/data_files,
+writes poster.html next to this script, and refreshes the data embedded in
+the web version (index.html). Render the poster to PDF/PNG with make_pdf.js.
 
     python3 docs/abo_poster/build_poster.py
     node docs/abo_poster/make_pdf.js
@@ -329,5 +330,24 @@ sub {{ font-size: 0.68em; line-height: 0 }}
     print("wrote", HERE / "poster.html")
 
 
+WEB_GASES = ["CFC11", "CFC12", "CH3CCl3", "CCl4", "CH3Br",
+             "HCFC22", "HCFC141b", "HFC134a", "HFC152a", "HFC143a"]
+
+
+def update_web():
+    """Rewrite the `const DATA = ...;` line in index.html: {gas: {year: [HN, LN, LS, HS, Global]}}."""
+    import json
+    page = HERE / "index.html"
+    if not page.exists():
+        return
+    data = {g: {str(y): [round(v[k], 3) for k in ("HN", "LN", "LS", "HS", "Global")]
+                for y, v in sorted(load(g).items())} for g in WEB_GASES}
+    line = "const DATA = " + json.dumps(data, separators=(",", ":")) + ";"
+    html = re.sub(r"^const DATA = .*;$", lambda _: line, page.read_text(), count=1, flags=re.M)
+    page.write_text(html)
+    print("updated data in", page)
+
+
 if __name__ == "__main__":
     build()
+    update_web()
