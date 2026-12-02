@@ -36,6 +36,8 @@ a{color:inherit}
 .hero{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px));padding-bottom:clamp(24px,3vw,40px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
 .org{font-size:15px;font-weight:600;color:var(--navy-2);margin:0 0 10px}
+.org a{text-underline-offset:3px;text-decoration-color:rgba(169,190,221,.5)}
+.org a:hover{color:#fff;text-decoration-color:currentColor}
 .hero h1{font-size:clamp(36px,5.6vw,76px);letter-spacing:-0.035em}
 .lede{margin:16px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--navy-3);max-width:62ch}
 .globe{width:clamp(150px,18vw,250px);display:block}
@@ -129,7 +131,7 @@ footer a{color:#fff}
 <header class="hero band">
 <div class="wrap">
 <div>
-<p class="org">NOAA Global Monitoring Laboratory</p>
+<p class="org"><a href="https://gml.noaa.gov/hats/data.html">NOAA Global Monitoring Laboratory</a></p>
 <h1>Atmospheric Baseline Observatories</h1>
 <p class="lede">From the Arctic to the South Pole, four remote observatories sample clean air to see whether the Montreal Protocol is working. Each one sits in a different latitude band, and each band gets its own line in the charts below.</p>
 </div>
